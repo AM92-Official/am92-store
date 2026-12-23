@@ -181,7 +181,9 @@
       <button class="add" onclick="addToCart()">
   AÑADIR AL CARRITO
 </button>
-
+<p id="cart-message" style="display:none; color:#ff5a00; margin-top:15px; font-size:12px; letter-spacing:1px;">
+  ✓ PRODUCT ADDED TO CART
+</p>
       <p class="notice">
         FIRST EDITION · AM92 STUDIO<br>
         DISPONIBILIDAD PRÓXIMAMENTE.
@@ -216,7 +218,11 @@
 
     localStorage.setItem("am92-cart", JSON.stringify(cart));
 
-    window.location.href = "carrito.html";
+    document.getElementById("cart-message").style.display = "block";
+
+setTimeout(() => {
+  window.location.href = "carrito.html";
+}, 1200);
   }
   </script>
 
