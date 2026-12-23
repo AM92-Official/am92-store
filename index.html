@@ -291,6 +291,10 @@
     <span>AM92 © 2026</span>
     <span>INDEPENDENT BY DESIGN.</span>
   </footer>
+<script>
+  const cart = JSON.parse(localStorage.getItem("am92-cart") || "[]");
 
+  document.getElementById("cart-count").textContent = cart.length;
+</script>
 </body>
 </html>
