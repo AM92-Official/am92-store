@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AM92 Signature Tee | AM92</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      height: 80px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #292929;
+    }
+
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .logo span { color: #ff5a00; }
+
+    .back {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 75px 7%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+    }
+
+    .product-image {
+      width: 100%;
+      display: block;
+    }
+
+    .info { padding-top: 35px; }
+
+    .edition {
+      color: #ff5a00;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 5vw, 65px);
+      letter-spacing: -3px;
+      margin: 25px 0 15px;
+    }
+
+    .description {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 400px;
+    }
+
+    .price {
+      font-size: 24px;
+      margin: 35px 0;
+    }
+
+    .field-title {
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .size {
+      background: transparent;
+      color: white;
+      border: 1px solid #444;
+      padding: 14px 18px;
+      cursor: pointer;
+    }
+
+    .size.active {
+      background: #ff5a00;
+      color: #111;
+      border-color: #ff5a00;
+    }
+
+    .add {
+      width: 100%;
+      padding: 20px;
+      background: #ff5a00;
+      color: #111;
+      border: none;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    .notice {
+      color: #777;
+      font-size: 10px;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 750px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 6%;
+      }
+
+      .info { padding-top: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="index.html">AM<span>92</span></a>
+    <a class="back" href="index.html#tienda">← VOLVER A SHOP</a>
+  </header>
+
+  <main>
+    <div>
+      <img
+        class="product-image"
+        src="campaign-am92.jpeg"
+        alt="AM92 Signature Tee"
+      >
+    </div>
+
+    <section class="info">
+      <p class="edition">FIRST EDITION · 001</p>
+
+      <h1>AM92 SIGNATURE TEE</h1>
+
+      <p class="description">
+        Una declaración de identidad.
+        Diseño urbano, carácter propio y una
+        estética creada para no pasar desapercibida.
+      </p>
+
+      <p class="price">39,90 €</p>
+
+      <p class="field-title">SELECT SIZE</p>
+
+      <div class="sizes">
+        <button class="size">XS</button>
+        <button class="size">S</button>
+        <button class="size">M</button>
+        <button class="size">L</button>
+        <button class="size">XL</button>
+        <button class="size">XXL</button>
+      </div>
+
+      <button class="add" onclick="alert('Próximamente: carrito AM92')">
+        AÑADIR AL CARRITO
+      </button>
+
+      <p class="notice">
+        FIRST EDITION · AM92 STUDIO<br>
+        DISPONIBILIDAD PRÓXIMAMENTE.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const sizes = document.querySelectorAll(".size");
+
+    sizes.forEach(button => {
+      button.addEventListener("click", () => {
+        sizes.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
