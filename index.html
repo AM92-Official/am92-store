@@ -4,10 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AM92 — Independent streetwear and creative goods.">
-  <title>AM92 — Official Store</title>
+  <meta name="description" content="AM92 — Independent streetwear.">
+  <title>AM92 — Independent by Design</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     body {
       background: #111;
@@ -30,9 +35,14 @@
       letter-spacing: -2px;
     }
 
-    .logo span { color: #ff5a00; }
+    .logo span {
+      color: #ff5a00;
+    }
 
-    nav { display: flex; gap: 30px; }
+    nav {
+      display: flex;
+      gap: 30px;
+    }
 
     nav a {
       color: #fff;
@@ -42,14 +52,12 @@
     }
 
     .hero {
-      min-height: 75vh;
-      padding: 100px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        radial-gradient(ellipse at 80% 45%, #292018 0%, transparent 45%),
-        #111;
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      align-items: center;
+      padding: 65px 8%;
+      gap: 60px;
     }
 
     .edition {
@@ -60,24 +68,26 @@
     }
 
     h1 {
-      font-size: clamp(75px, 16vw, 190px);
+      font-size: clamp(75px, 11vw, 150px);
       line-height: .8;
-      letter-spacing: -12px;
+      letter-spacing: -9px;
       font-weight: 900;
     }
 
-    h1 span { color: #ff5a00; }
+    h1 span {
+      color: #ff5a00;
+    }
 
     .description {
-      margin-top: 40px;
+      margin-top: 35px;
       color: #aaa;
-      font-size: 13px;
-      letter-spacing: 2px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      line-height: 2;
     }
 
     .cta {
       display: inline-block;
-      width: fit-content;
       margin-top: 40px;
       padding: 17px 30px;
       background: #ff5a00;
@@ -85,6 +95,29 @@
       text-decoration: none;
       font-size: 11px;
       font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .campaign {
+      width: 100%;
+      max-width: 470px;
+      justify-self: end;
+    }
+
+    .campaign img {
+      display: block;
+      width: 100%;
+      height: 590px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .image-caption {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 15px;
+      color: #777;
+      font-size: 9px;
       letter-spacing: 2px;
     }
 
@@ -98,34 +131,92 @@
       letter-spacing: 2px;
     }
 
-    @media (max-width: 600px) {
-      header { padding: 0 5%; }
-      nav { gap: 12px; }
-      nav a { font-size: 9px; }
-      h1 { letter-spacing: -6px; }
-      .hero { min-height: 70vh; }
+    @media (max-width: 750px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7%;
+        gap: 55px;
+      }
+
+      h1 {
+        font-size: 100px;
+        letter-spacing: -6px;
+      }
+
+      .campaign {
+        max-width: 100%;
+      }
+
+      .campaign img {
+        height: auto;
+        max-height: 650px;
+        object-fit: contain;
+      }
+
+      footer {
+        padding: 25px 6%;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header>
     <div class="logo">AM<span>92</span></div>
+
     <nav>
-      <a href="#inicio">INICIO</a>
-      <a href="#tienda">TIENDA</a>
-      <a href="#contacto">CONTACTO</a>
+      <a href="#inicio">HOME</a>
+      <a href="#tienda">SHOP</a>
+      <a href="#contacto">CONTACT</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="edition">INDEPENDENT BRAND · EST. 2026</div>
-      <h1>AM<span>92</span></h1>
-      <p class="description">
-        NO RULES. NO LIMITS. JUST IDENTITY.
-      </p>
-      <a class="cta" href="#tienda">DESCUBRIR AM92 ↗</a>
+
+      <div class="hero-content">
+        <div class="edition">
+          INDEPENDENT BRAND · EST. 2026
+        </div>
+
+        <h1>AM<span>92</span></h1>
+
+        <p class="description">
+          NO RULES.<br>
+          NO LIMITS.<br>
+          JUST IDENTITY.
+        </p>
+
+        <a class="cta" href="#tienda">
+          DISCOVER AM92 ↗
+        </a>
+      </div>
+
+      <div class="campaign">
+        <img
+          src="campaign-am92.jpeg"
+          alt="AM92 streetwear campaign"
+        >
+
+        <div class="image-caption">
+          <span>FIRST EDITION · 001</span>
+          <span>AM92 STUDIO</span>
+        </div>
+      </div>
+
     </section>
   </main>
 
