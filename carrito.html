@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | AM92</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      padding: 25px 7%;
+      border-bottom: 1px solid #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .logo span { color: #ff5a00; }
+
+    header a:last-child {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 70px auto;
+      padding: 0 25px;
+    }
+
+    .edition {
+      color: #ff5a00;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      font-size: 65px;
+      letter-spacing: -4px;
+      margin: 20px 0 45px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0;
+      border-top: 1px solid #333;
+      border-bottom: 1px solid #333;
+    }
+
+    .item h2 { font-size: 18px; }
+
+    .item p {
+      color: #999;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .remove {
+      margin-top: 18px;
+      background: none;
+      border: none;
+      color: #ff5a00;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .summary {
+      max-width: 400px;
+      margin: 45px 0 0 auto;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .checkout {
+      display: block;
+      width: 100%;
+      padding: 20px;
+      background: #ff5a00;
+      color: #111;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .empty {
+      color: #999;
+      padding: 30px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: #666;
+      padding: 35px;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">AM<span>92</span></a>
+  <a href="index.html">CONTINUE SHOPPING ↗</a>
+</header>
+
+<main>
+  <p class="edition">AM92 · FIRST EDITION</p>
+  <h1>YOUR BAG.</h1>
+
+  <div id="items"></div>
+
+  <div class="summary" id="summary" hidden>
+    <div class="total">
+      <span>SUBTOTAL</span>
+      <strong id="total">0,00 €</strong>
+    </div>
+
+    <a class="checkout" href="#" onclick="alert('Checkout próximamente'); return false;">
+      CHECKOUT ↗
+    </a>
+  </div>
+</main>
+
+<footer>AM92 © 2026 · INDEPENDENT BY DESIGN.</footer>
+
+<script>
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem("am92-cart") || "[]");
+    const items = document.getElementById("items");
+    const summary = document.getElementById("summary");
+
+    if (cart.length === 0) {
+      items.innerHTML = '<p class="empty">YOUR BAG IS EMPTY.</p>';
+      summary.hidden = true;
+      return;
+    }
+
+    items.innerHTML = cart.map((product, index) => `
+      <div class="item">
+        <div>
+          <h2>${product.name}</h2>
+          <p>SIZE: ${product.size}</p>
+          <button class="remove" onclick="removeItem(${index})">
+            REMOVE
+          </button>
+        </div>
+        <strong>${product.price.toFixed(2).replace(".", ",")} €</strong>
+      </div>
+    `).join("");
+
+    const total = cart.reduce((sum, product) => sum + product.price, 0);
+
+    document.getElementById("total").textContent =
+      total.toFixed(2).replace(".", ",") + " €";
+
+    summary.hidden = false;
+  }
+
+  function removeItem(index) {
+    const cart = JSON.parse(localStorage.getItem("am92-cart") || "[]");
+    cart.splice(index, 1);
+    localStorage.setItem("am92-cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
